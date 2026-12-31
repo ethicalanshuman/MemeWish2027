@@ -12,14 +12,26 @@
 </div><p class="note">Meme moments aur captions ko fun ke liye recreate kiya gaya hai.</p></section>
 <section class="card"><h2>🎉 2027 KI WISH LIST</h2><div class="grid"><div class="tile"><div class="emoji">💰</div>Bank balance badhe, bills kam ho!</div><div class="tile"><div class="emoji">❤️</div>Apno ke saath khushiyan milein!</div><div class="tile"><div class="emoji">🚀</div>Har goal ke liye nayi energy!</div><div class="tile"><div class="emoji">😂</div>Hasi kabhi kam na ho!</div></div></section>
 <section class="card creator"><h2>Made with ❤️ by Ethical Anshuman</h2><p class="sub">A little corner of the internet, created to spread smiles. Is wish ko apne doston aur family tak zaroor pahunchayein!</p><a class="insta" href="https://www.instagram.com/ethicalanshuman/" target="_blank" rel="noopener">📸 Follow on Instagram</a></section>
-<div class="actions"><button class="secondary" id="boom">🎆 More celebrations!</button></div><div class="foot">Wishing you love, laughter & a wonderful 2027. ✨</div><div id="songPlayer" aria-hidden="true" style="position:fixed;width:1px;height:1px;left:-30px;bottom:0;overflow:hidden;opacity:0;pointer-events:none"></div></main>
+<div class="actions"><button class="secondary" id="boom">🎆 More celebrations!</button></div><div class="foot">Wishing you love, laughter & a wonderful 2027. ✨</div><div id="songPlayer" aria-hidden="true" style="position:fixed;width:200px;height:200px;left:-220px;bottom:0;overflow:hidden;opacity:0;pointer-events:none"></div></main>
 <script>
 const c=document.querySelector('canvas'),x=c.getContext('2d');let w,h,ps=[];function size(){w=c.width=innerWidth;h=c.height=innerHeight}onresize=size;size();function burst(a=Math.random()*w,b=Math.random()*h*.65){let colors=['#ff4f9a','#ffd166','#62e8ff','#b99aff','#fff'];for(let i=0;i<55;i++){let t=Math.random()*6.28,s=1+Math.random()*4;ps.push({x:a,y:b,vx:Math.cos(t)*s,vy:Math.sin(t)*s,l:70,col:colors[i%5]})}}for(let i=0;i<5;i++)setTimeout(()=>burst(),i*350);function draw(){x.clearRect(0,0,w,h);if(Math.random()<.025)burst();ps=ps.filter(p=>p.l-->0);for(let p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;x.globalAlpha=p.l/70;x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill()}x.globalAlpha=1;requestAnimationFrame(draw)}draw();document.querySelector('#boom').onclick=()=>{for(let i=0;i<10;i++)setTimeout(()=>burst(),i*120)};document.querySelector('#share').onclick=()=>open('https://wa.me/?text='+encodeURIComponent('😂🎉 Happy New Year 2027! Naya saal, naye sapne aur full masti! '+location.href),'_blank');
-// Hidden YouTube background player; muted autoplay attempt with repeat.
-const player=document.createElement('iframe');
-player.src='https://www.youtube-nocookie.com/embed/MaaK3fOLBTo?autoplay=1&mute=1&loop=1&playlist=MaaK3fOLBTo&playsinline=1&controls=0&rel=0&enablejsapi=1';
-player.title='Background celebration music';player.allow='autoplay; encrypted-media';player.tabIndex=-1;
-player.style='width:1px;height:1px;border:0;position:absolute;left:-9999px';
-document.querySelector('#songPlayer').appendChild(player);
-document.addEventListener('pointerdown',()=>{player.contentWindow?.postMessage(JSON.stringify({event:'command',func:'unMute',args:[]}),'*');player.contentWindow?.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*')},{once:true});
+
+// YouTube background music: starts muted where autoplay is allowed.
+// The first tap anywhere on the page attempts to enable sound and playback.
+let ytPlayer, soundEnabled=false;
+const ytApi=document.createElement('script');
+ytApi.src='https://www.youtube.com/iframe_api';
+document.head.appendChild(ytApi);
+window.onYouTubeIframeAPIReady=function(){
+  ytPlayer=new YT.Player('songPlayer',{
+    width:'200',height:'200',videoId:'MaaK3fOLBTo',
+    playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,loop:1,playlist:'MaaK3fOLBTo',playsinline:1,rel:0},
+    events:{onReady:function(e){e.target.mute();e.target.setVolume(100);e.target.playVideo();}}
+  });
+};
+document.addEventListener('pointerdown',function(){
+  if(soundEnabled||!ytPlayer)return;
+  soundEnabled=true;
+  try{ytPlayer.unMute();ytPlayer.setVolume(100);ytPlayer.playVideo();}catch(e){}
+},{once:true});
 </script></body></html>
